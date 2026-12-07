@@ -1,0 +1,39 @@
+# Daily medallion job: Kaggle basketball dataset -> bronze (silver/gold tasks to be added after schema review).
+
+resources:
+  jobs:
+    basketball_medallion:
+      name: basketball_medallion
+
+      trigger:
+        periodic:
+          interval: 1
+          unit: DAYS
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+
+      tasks:
+        - task_key: ingest_bronze
+          python_wheel_task:
+            package_name: databricks_test
+            entry_point: ingest
+            parameters:
+              - "--catalog"
+              - "${var.catalog}"
+              - "--schema"
+              - "${var.schema}"
+              - "--secret-scope"
+              - "kaggle"
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "5"
+            dependencies:
+              - kaggle
+              - ../dist/*.whl

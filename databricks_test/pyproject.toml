@@ -22,6 +22,7 @@ dev = [
 
 [project.scripts]
 main = "databricks_test.main:main"
+ingest = "databricks_test.ingest:main"
 
 [build-system]
 requires = ["hatchling"]
