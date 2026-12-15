@@ -3,7 +3,8 @@ name = "databricks_test"
 version = "0.0.1"
 authors = [{ name = "topias.jalo@twoday.com" }]
 requires-python = ">=3.12,<3.13"
-dependencies = ["kaggle>=1.7",
+dependencies = [
+    "kaggle>=1.7",
     # Any dependencies for jobs and pipelines in this project can be added here
     # See also https://docs.databricks.com/dev-tools/bundles/library-dependencies
     #
