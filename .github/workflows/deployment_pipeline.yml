@@ -35,4 +35,4 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - uses: databricks/setup-cli@main
       - name: Deploy bundle
-        run: databricks bundle deploy -t prod
+        run: databricks bundle deploy -t prod --auto-approve
