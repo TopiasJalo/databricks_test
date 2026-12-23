@@ -139,7 +139,7 @@ SELECT
   last_affiliation,
   height,
   try_cast(split(height, '-')[0] AS INT) * 12
-    + try_cast(split(height, '-')[1] AS INT) AS height_inches,
+    + try_cast(get(split(height, '-'), 1) AS INT) AS height_inches,
   try_cast(weight AS INT) AS weight_lbs,
   try_cast(season_exp AS INT) AS seasons_experience,
   try_cast(jersey AS INT) AS jersey,
