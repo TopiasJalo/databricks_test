@@ -1,4 +1,4 @@
-# Daily medallion job: Kaggle basketball dataset -> bronze (silver/gold tasks to be added after schema review).
+# Daily medallion job: Kaggle basketball dataset -> bronze -> typed, deduplicated silver (gold to be added).
 
 resources:
   jobs:
@@ -28,6 +28,19 @@ resources:
               - "${var.schema}"
               - "--secret-scope"
               - "kaggle"
+          environment_key: default
+
+        - task_key: build_silver
+          depends_on:
+            - task_key: ingest_bronze
+          python_wheel_task:
+            package_name: databricks_test
+            entry_point: silver
+            parameters:
+              - "--catalog"
+              - "${var.catalog}"
+              - "--schema"
+              - "${var.schema}"
           environment_key: default
 
       environments:
